@@ -62,6 +62,18 @@ jobs:
             echo "== $n"; cat "converted/$n.eql"
           done
           python3 tools/test_elastic.py --converted converted
+      - name: README quick start works as written
+        run: |
+          sigma convert -t eql -p ecs_windows -p tools/sigma-ecs-pipeline.yml 2026-12-leaderboardcoup/detections/sigma/
+          docker rm -f es
+          docker run -d --name quickstart -p 9200:9200 -e discovery.type=single-node -e xpack.security.enabled=false docker.elastic.co/elasticsearch/elasticsearch:$STACK
+          for i in $(seq 60); do curl -sf localhost:9200/_cluster/health && break; sleep 5; done
+          env -u ES_PASSWORD python3 tools/test_elastic.py
+          docker rm -f quickstart
+          docker run -d --name es --network elastic -p 9200:9200 -e discovery.type=single-node \
+            -e ELASTIC_PASSWORD="$ES_PASSWORD" -e xpack.security.http.ssl.enabled=false \
+            -e ES_JAVA_OPTS="-Xms1g -Xmx1g" docker.elastic.co/elasticsearch/elasticsearch:$STACK
+          for i in $(seq 60); do curl -sf -u "elastic:$ES_PASSWORD" localhost:9200/_cluster/health && break; sleep 5; done
       - name: Rule file imports into Kibana
         run: |
           kp=$(openssl rand -hex 16)
