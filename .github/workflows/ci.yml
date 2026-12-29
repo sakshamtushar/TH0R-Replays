@@ -7,8 +7,8 @@ jobs:
   offline:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - run: pip install pyyaml
       - name: Rules, datasets, links, leak scan, Sigma counts
@@ -38,8 +38,8 @@ jobs:
     env:
       STACK: 9.3.1
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - name: Start a throwaway Elasticsearch
         run: |
@@ -54,11 +54,11 @@ jobs:
         run: python3 tools/test_elastic.py
       - name: Sigma rules, converted with sigma-cli, match the datasets
         run: |
-          pip install sigma-cli pysigma-backend-elasticsearch pysigma-pipeline-windows
+          pip install sigma-cli==4.2.0 pysigma==2.5.0 pysigma-backend-elasticsearch==2.3.0 pysigma-pipeline-windows==3.1.0
           mkdir converted
           for f in 2026-12-leaderboardcoup/detections/sigma/*.yml; do
             n=$(basename "$f" .yml)
-            sigma convert -t eql -p ecs_windows "$f" > "converted/$n.eql"
+            sigma convert -t eql -p ecs_windows -p tools/sigma-ecs-pipeline.yml "$f" > "converted/$n.eql"
             echo "== $n"; cat "converted/$n.eql"
           done
           python3 tools/test_elastic.py --converted converted
@@ -80,7 +80,7 @@ jobs:
   stand-ins-compile:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Compile with the framework compiler (compile only, nothing is run)
         shell: cmd
         working-directory: 2026-12-leaderboardcoup\emulation\stand-ins

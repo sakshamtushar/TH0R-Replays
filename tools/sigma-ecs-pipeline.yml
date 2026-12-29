@@ -1,0 +1,22 @@
+# Use after ecs_windows. Without it a converted rule searches every event type, because
+# the logsource category does not become part of the query.
+#   sigma convert -t eql -p ecs_windows -p tools/sigma-ecs-pipeline.yml RULE.yml
+name: TH0R-Replays logsource scoping for ECS
+priority: 100
+transformations:
+  - id: process_creation
+    type: add_condition
+    conditions: {event.category: process, event.type: start}
+    rule_conditions: [{type: logsource, category: process_creation}]
+  - id: registry_set
+    type: add_condition
+    conditions: {event.category: registry}
+    rule_conditions: [{type: logsource, category: registry_set}]
+  - id: raw_access_thread
+    type: add_condition
+    conditions: {event.code: "9", event.dataset: windows.sysmon_operational}
+    rule_conditions: [{type: logsource, category: raw_access_thread}]
+  - id: create_remote_thread
+    type: add_condition
+    conditions: {event.code: "8", event.dataset: windows.sysmon_operational}
+    rule_conditions: [{type: logsource, category: create_remote_thread}]
