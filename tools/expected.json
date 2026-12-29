@@ -1,0 +1,17 @@
+{
+  "agent-skill-self-rewrite": 19,
+  "ai-credential-file-access": 33,
+  "backdoor-ports": 23,
+  "defender-exclusion": 8,
+  "duckdns-reserve-names": 54,
+  "ethereum-rpc-non-browser": 56,
+  "hosts-file-by-script-runtime": 5,
+  "module-registry-chunks": 12,
+  "programdata-self-install": 4,
+  "raw-volume-read": 4,
+  "remote-thread-into-cmd": 6,
+  "scheduled-task-writable-path": 23,
+  "script-runtime-drop-exec": 13,
+  "script-runtime-localappdata-child": 19,
+  "system-binary-masquerade": 68
+}

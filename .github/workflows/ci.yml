@@ -1,0 +1,92 @@
+name: ci
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyyaml
+      - name: Rules, datasets, links, leak scan, Sigma counts
+        run: python3 tools/check.py
+      - name: Skill scanner flags the stand-in skill
+        run: |
+          d=$(mktemp -d)
+          cp -R 2026-12-leaderboardcoup/emulation/stand-ins/round1-skill/. "$d"
+          mv "$d/SKILL.md.example" "$d/SKILL.md"
+          node "$d/scripts/build.mjs"
+          rm "$d/scripts/build.mjs" "$d/scripts/inner.js"
+          python3 2026-12-leaderboardcoup/hunts/skill_scan.py "$d" | tee hits.txt
+          for check in "run-on-load line" "code run from a string" "large base64 blob" "campaign marker"; do
+            grep -q "^$check" hits.txt
+          done
+      - name: Suricata rule alerts on the handshake
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq suricata >/dev/null
+          python3 tools/make_pcap.py ws.pcap
+          mkdir out
+          sudo suricata -r ws.pcap -k none -l out -S 2026-12-leaderboardcoup/detections/network/websocket-fixed-key.rules
+          sudo cat out/fast.log
+          sudo grep -q "1:1000406" out/fast.log
+
+  elastic:
+    runs-on: ubuntu-latest
+    env:
+      STACK: 9.3.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Start a throwaway Elasticsearch
+        run: |
+          echo "ES_PASSWORD=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+      - run: |
+          docker network create elastic
+          docker run -d --name es --network elastic -p 9200:9200 -e discovery.type=single-node \
+            -e ELASTIC_PASSWORD="$ES_PASSWORD" -e xpack.security.http.ssl.enabled=false \
+            -e ES_JAVA_OPTS="-Xms1g -Xmx1g" docker.elastic.co/elasticsearch/elasticsearch:$STACK
+          for i in $(seq 60); do curl -sf -u "elastic:$ES_PASSWORD" localhost:9200/_cluster/health && break; sleep 5; done
+      - name: Elastic rules match the datasets
+        run: python3 tools/test_elastic.py
+      - name: Sigma rules, converted with sigma-cli, match the datasets
+        run: |
+          pip install sigma-cli pysigma-backend-elasticsearch pysigma-pipeline-windows
+          mkdir converted
+          for f in 2026-12-leaderboardcoup/detections/sigma/*.yml; do
+            n=$(basename "$f" .yml)
+            sigma convert -t eql -p ecs_windows "$f" > "converted/$n.eql"
+            echo "== $n"; cat "converted/$n.eql"
+          done
+          python3 tools/test_elastic.py --converted converted
+      - name: Rule file imports into Kibana
+        run: |
+          kp=$(openssl rand -hex 16)
+          curl -sf -u "elastic:$ES_PASSWORD" -H 'Content-Type: application/json' \
+            localhost:9200/_security/user/kibana_system/_password -d "{\"password\":\"$kp\"}"
+          docker run -d --name kibana --network elastic -p 5601:5601 \
+            -e ELASTICSEARCH_HOSTS=http://es:9200 -e ELASTICSEARCH_USERNAME=kibana_system -e ELASTICSEARCH_PASSWORD="$kp" \
+            -e XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY="$(openssl rand -hex 32)" \
+            docker.elastic.co/kibana/kibana:$STACK
+          for i in $(seq 90); do curl -sf -u "elastic:$ES_PASSWORD" localhost:5601/api/status | grep -q '"level":"available"' && break; sleep 5; done
+          curl -s -u "elastic:$ES_PASSWORD" -H 'kbn-xsrf: ci' \
+            -F file=@2026-12-leaderboardcoup/detections/elastic-rules.ndjson \
+            localhost:5601/api/detection_engine/rules/_import | tee import.json
+          python3 -c "import json;r=json.load(open('import.json'));assert r['success'] and r['success_count']==15 and not r['errors'],r"
+
+  stand-ins-compile:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile with the framework compiler (compile only, nothing is run)
+        shell: cmd
+        working-directory: 2026-12-leaderboardcoup\emulation\stand-ins
+        run: |
+          set CSC=C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe
+          %CSC% /nologo /out:stage.exe round1-loader\stage.cs || exit /b 1
+          %CSC% /nologo /out:stage2.exe variations\variant-c\stage2.cs || exit /b 1
+          %CSC% /nologo /out:loader.exe round2\loader.cs || exit /b 1
+          %CSC% /nologo /target:library /out:module.dll /r:System.IO.Compression.dll round2\module.cs || exit /b 1

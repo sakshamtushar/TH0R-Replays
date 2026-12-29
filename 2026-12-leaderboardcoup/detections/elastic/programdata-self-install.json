@@ -2,6 +2,6 @@
   "name": "Untrusted Program Copies an Executable to ProgramData and Runs It",
   "severity": "high",
   "type": "eql",
-  "query": "sequence by host.id with maxspan=1m\n [file where host.os.type == \"windows\" and event.type == \"creation\" and file.extension : \"exe\" and file.path : \"?:\\\\ProgramData\\\\*\" and not process.code_signature.trusted == true] by file.path\n [process where host.os.type == \"windows\" and event.type == \"start\"] by process.executable",
-  "false_positives": "Unsigned installers. Blind if the copy is done by a signed tool such as cmd.exe."
+  "query": "sequence by host.id with maxspan=1m\n [file where host.os.type == \"windows\" and event.type == \"creation\" and file.extension : \"exe\" and file.path : \"?:\\\\ProgramData\\\\*\" and not process.code_signature.trusted == true and event.dataset == \"endpoint.events.file\"] by file.path\n [process where host.os.type == \"windows\" and event.type == \"start\"] by process.executable",
+  "false_positives": "Unsigned installers. Blind if the copy is done by a signed tool such as cmd.exe. Uses Elastic Defend file events only: Sysmon file events carry no signature, so every copy would look untrusted."
 }
