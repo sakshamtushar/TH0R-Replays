@@ -15,4 +15,6 @@ Harmless code that behaves like the campaign. Run it only on an isolated VM with
 
 The instruction files (`SKILL.md`, `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `.windsurfrules`) end in `.example` so that an agent opening this repository does not read them. Remove the suffix inside your lab VM.
 
-Lab addresses, host names and the user name are replaced with placeholders (`10.0.0.x`, `WIN11-LAB`, `labuser`). Adjust them to your lab. The scripts have not been re-run since that change.
+Lab addresses, host names and the user name are replaced with placeholders (`10.0.0.x`, `WIN11-LAB`, `labuser`). Adjust them to your lab. The stand-ins were rebuilt and re-run on an isolated VM from these copies on 2026-12-29.
+
+After `variations/variant-c/cleanup2.cmd`, check `C:\ProgramData\Windows`: in our run it could leave empty folders behind.

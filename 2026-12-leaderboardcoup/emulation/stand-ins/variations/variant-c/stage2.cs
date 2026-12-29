@@ -80,10 +80,10 @@ class Stage
             {
                 using (var client = new TcpClient())
                 {
-                    client.Connect(Sinkholed(host), 408);
+                    client.Connect(Sinkholed(host), 406);
                     client.ReceiveTimeout = 10000;
                     var s = client.GetStream();
-                    var req = "GET / HTTP/1.1\r\nHost: " + host + ":408\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n" +
+                    var req = "GET / HTTP/1.1\r\nHost: " + host + ":406\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n" +
                               "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n";
                     var bytes = Encoding.ASCII.GetBytes(req);
                     s.Write(bytes, 0, bytes.Length);
