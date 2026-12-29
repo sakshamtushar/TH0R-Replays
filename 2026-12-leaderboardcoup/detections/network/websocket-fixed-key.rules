@@ -1,2 +1,2 @@
-# Untested: never loaded into Suricata. The key is the RFC 6455 example, so other sample code will match.
+# Tested only against a generated capture of the stand-in handshake (CI), not live traffic. The key is the RFC 6455 example, so other sample code will match.
 alert http any any -> any [406,408] (msg:"LeaderboardCoup backdoor WebSocket handshake"; flow:established,to_server; http.header; content:"dGhlIHNhbXBsZSBub25jZQ=="; classtype:trojan-activity; sid:1000406; rev:1;)

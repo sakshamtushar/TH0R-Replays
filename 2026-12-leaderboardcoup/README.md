@@ -1,7 +1,5 @@
 # The skill told the agent to run it: detecting LeaderboardCoup
 
-*Draft. Not published.*
-
 In this folder: [intel](intel/) · [emulation](emulation/) · [datasets](datasets/) · [hunts](hunts/hunts.md) · [detections](detections/) · [forensics](forensics.md)
 
 A developer asks their coding agent to set up a project. The agent finds a popular skill, reads its `SKILL.md`, and runs the Node script the file asks for. The script prints `"status": "ok"`. By then it has dropped a Windows stealer and overwritten itself with a clean copy.
@@ -79,7 +77,11 @@ A second round covered the module stage and the repository trigger:
 | Lookup of a Mops reserve name on `duckdns.org` | caught | caught |
 | Hosts file rewritten by a script runtime | caught | not tested |
 
-Outside the attack runs, none matched anything in the events the lab had kept, which is a few days from one machine. Inside them, the AI login rule also fired on our own PowerShell setup script reading the dummy files, so expect it to fire on any script that reads those paths.
+We then ran all 15 rules over every event the lab had kept: 84,612 from one VM, 27 to 29 December. Every hit came from the stand-ins, our test scripts or the harmless test scripts. That shows the rules are quiet on an idle lab machine and nothing more. The AI login rule also fired on our own PowerShell setup script reading the dummy files, so expect it to fire on any script that reads those paths.
+
+The ProgramData rule first fired on a batch file copying a system binary there, because Sysmon file events carry no signature and every copy looked untrusted. It now reads Elastic Defend file events only.
+
+The [detection catalogue](detections/) lists all 15, with the data each one needs.
 
 Elastic's prebuilt rules already caught the fake `RuntimeBroker.exe` and the Defender exclusion, so our versions of those add little.
 

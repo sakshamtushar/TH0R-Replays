@@ -1,6 +1,6 @@
 title: Raw Volume Read by a Program Outside System Folders
 status: experimental
-description: From the LeaderboardCoup research, round 2. Converted by hand from the Elastic rule; checked against the exported events with a custom script on 2026-12-29, not in a SIEM.
+description: From the LeaderboardCoup research, round 2. Converted by hand from the Elastic rule; CI converts it with sigma-cli and checks it against the exported events.
 tags: [attack.t1006]
 logsource:
   product: windows
