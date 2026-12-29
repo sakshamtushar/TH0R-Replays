@@ -1,0 +1,7 @@
+{
+  "name": "Outbound Connection on the Backdoor Ports 406, 408 or 1488",
+  "severity": "medium",
+  "type": "eql",
+  "query": "network where host.os.type == \"windows\" and event.action == \"connection_attempted\" and destination.port in (406, 408, 1488)",
+  "false_positives": "Indicator-based; the operator can change the port."
+}

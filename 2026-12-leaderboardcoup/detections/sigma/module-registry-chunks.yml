@@ -1,0 +1,14 @@
+title: Executable Stored in Chunks Under the WinRAR Registry Key
+status: experimental
+description: From the LeaderboardCoup research, round 2. Converted by hand from the Elastic rule; the Sigma form has not been run.
+tags: [attack.t1027.011]
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    TargetObject|contains|all: ['\\Software\\WinRAR\\Libs\\', '_chunk_']
+  condition: selection
+falsepositives:
+  - None expected
+level: high

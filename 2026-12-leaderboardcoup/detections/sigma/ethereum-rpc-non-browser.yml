@@ -1,0 +1,16 @@
+title: Ethereum RPC Lookup by a Non-Browser Process
+status: experimental
+description: From the LeaderboardCoup research. Converted by hand from the Elastic rule; the Sigma form has not been run.
+tags: [attack.t1102.001]
+logsource:
+  product: windows
+  category: dns_query
+detection:
+  selection:
+    QueryName: ['rpc.mevblocker.io', 'eth.llamarpc.com', 'ethereum-rpc.publicnode.com', 'cloudflare-eth.com', 'eth.drpc.org', 'rpc.ankr.com', 'mainnet.infura.io']
+  browser:
+    Image|endswith: ['\\chrome.exe', '\\msedge.exe', '\\firefox.exe', '\\brave.exe']
+  condition: selection and not browser
+falsepositives:
+  - Web3 development tooling
+level: medium

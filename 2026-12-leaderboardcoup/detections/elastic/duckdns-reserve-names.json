@@ -1,0 +1,8 @@
+{
+  "name": "DNS Lookup of a Mops Loader Reserve Name",
+  "severity": "high",
+  "technique": "T1568",
+  "type": "eql",
+  "query": "any where host.os.type == \"windows\" and dns.question.name regex~ \"\"\"(lav|ini){6}\\.duckdns\\.org\"\"\"",
+  "false_positives": "None expected. Indicator-based."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Script Runtime Starts an Executable from an Unusual LocalAppData Folder",
+  "severity": "medium",
+  "technique": "T1036.005",
+  "type": "eql",
+  "query": "process where host.os.type == \"windows\" and event.type == \"start\" and process.parent.name : (\"node.exe\", \"bun.exe\", \"deno.exe\") and (process.executable : \"?:\\\\Users\\\\*\\\\AppData\\\\Local\\\\Microsoft\\\\Windows\\\\*.exe\" or (process.executable : \"?:\\\\Users\\\\*\\\\AppData\\\\Local\\\\*.exe\" and not process.executable : \"?:\\\\Users\\\\*\\\\AppData\\\\Local\\\\*\\\\*\"))",
+  "false_positives": "None seen. Blind to other folders."
+}

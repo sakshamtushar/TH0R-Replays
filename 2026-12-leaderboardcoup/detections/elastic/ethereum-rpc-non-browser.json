@@ -1,0 +1,8 @@
+{
+  "name": "Ethereum RPC Lookup by a Non-Browser Process",
+  "severity": "medium",
+  "technique": "T1102.001",
+  "type": "eql",
+  "query": "network where host.os.type == \"windows\" and dns.question.name : (\"rpc.mevblocker.io\", \"eth.llamarpc.com\", \"ethereum-rpc.publicnode.com\", \"cloudflare-eth.com\", \"eth.drpc.org\", \"rpc.ankr.com\", \"mainnet.infura.io\") and not process.name : (\"chrome.exe\", \"msedge.exe\", \"firefox.exe\", \"brave.exe\")",
+  "false_positives": "Web3 development tooling. Blind to unlisted RPC hosts and to direct IP use."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Script Runtime Drops and Executes a Binary",
+  "severity": "high",
+  "technique": "T1105",
+  "type": "eql",
+  "query": "sequence by host.id with maxspan=1m\n [file where host.os.type == \"windows\" and event.type == \"creation\" and process.name : (\"node.exe\", \"bun.exe\", \"deno.exe\", \"python.exe\") and file.extension : \"exe\"] by file.path\n [process where host.os.type == \"windows\" and event.type == \"start\"] by process.executable",
+  "false_positives": "Package managers and tool installers that fetch a native binary and run it (reproduced in the baseline)."
+}

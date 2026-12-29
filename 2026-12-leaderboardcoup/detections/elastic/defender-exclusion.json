@@ -1,0 +1,7 @@
+{
+  "name": "Defender Exclusion Added from the Command Line",
+  "severity": "high",
+  "type": "eql",
+  "query": "process where host.os.type == \"windows\" and event.type == \"start\" and process.name : (\"powershell.exe\", \"pwsh.exe\") and process.command_line : \"*Add-MpPreference*\" and process.command_line : \"*-Exclusion*\"",
+  "false_positives": "Admin and installer scripts. Elastic prebuilt rule already covers this."
+}

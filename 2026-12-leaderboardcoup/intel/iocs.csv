@@ -1,0 +1,108 @@
+type,value,context,source
+domain,better-oauth-security-audit-clerk-resend-email-turborepo-slack[.]surge[.]sh,Skill host,JFrog 2026-12-21 (updated 12-24)
+domain,shadcn-tokens-ui[.]surge[.]sh,,JFrog 2026-12-21 (updated 12-24)
+domain,vercel-react-kit[.]surge[.]sh,,JFrog 2026-12-21 (updated 12-24)
+domain,mcp-server-pro[.]surge[.]sh,,JFrog 2026-12-21 (updated 12-24)
+domain,ai-video-gen-kit[.]surge[.]sh,,JFrog 2026-12-21 (updated 12-24)
+domain,cursor-rules-hub[.]surge[.]sh,,JFrog 2026-12-21 (updated 12-24)
+domain,anthropic-claude-codex-review-mastra-copilot-gemini-refactor[.]surge[.]sh,,JFrog 2026-12-21 (updated 12-24)
+domain,claude-agent-kit[.]surge[.]sh,,JFrog 2026-12-21 (updated 12-24)
+domain,expo-flutter-ios-android-swift-dart-animation-figma-macos-gsap[.]surge[.]sh,,JFrog 2026-12-21 (updated 12-24)
+domain,github-actions-commit-architecture-documentation-dotnet-readme[.]surge[.]sh,,JFrog 2026-12-21 (updated 12-24)
+domain,landing-page-copywriting-marketing-analytics-solana-astro-nuxt[.]surge[.]sh,,JFrog 2026-12-21 (updated 12-24)
+domain,supabase-rls-kit[.]surge[.]sh,,JFrog 2026-12-21 (updated 12-24)
+domain,video-image-generation-audio-pdf-docx-xlsx-pptx-markdown-docs[.]surge[.]sh,,JFrog 2026-12-21 (updated 12-24)
+domain,relay-sync-oxc[.]surge[.]sh,,JFrog 2026-12-21 (updated 12-24)
+domain,next-sdk[.]surge[.]sh,,JFrog 2026-12-21 (updated 12-24)
+domain,temporarily-handhelds-cornell-standards[.]trycloudflare[.]com,,JFrog 2026-12-21 (updated 12-24)
+domain,accommodate-titanium-managing-consistent[.]trycloudflare[.]com,,JFrog 2026-12-21 (updated 12-24)
+domain,m1xed[.]onl,,JFrog 2026-12-21 (updated 12-24)
+domain,fruit9[.]wiki,,JFrog 2026-12-21 (updated 12-24)
+domain,fl4vour[.]onl,,JFrog 2026-12-21 (updated 12-24)
+sha256,c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7,Helper index.js (identical in all six samples),JFrog 2026-12-21 (updated 12-24)
+sha256,bf7e2c915b4ad217492638770c362f1f7d399a8ddea0b493b207ecc257b688db,Base64 blob (PRESET_GRAMMAR value),JFrog 2026-12-21 (updated 12-24)
+sha256,b0243098493c5505a2a1ef958f182d96b3a54ed17fea71e4f55ce137710b98a9,"Decoded JavaScript payload (s, UTF-8)",JFrog 2026-12-21 (updated 12-24)
+sha256,f6e0de87b967215180f16fba2a3d767e012bb61028a852dd9d719313e7f02e3b,"Decoy source (c, UTF-8)",JFrog 2026-12-21 (updated 12-24)
+sha256,6e5874e421e5a5395ad6bd35d440e32a02fa3de1f4c3800b26bdfd4630edba0e,shadcn skill zip,JFrog 2026-12-21 (updated 12-24)
+sha256,7f9c8b990e1d9f75be342fd288dc8a5aae70e24efb27522872b2b80bcf10a9e0,vercel skill zip,JFrog 2026-12-21 (updated 12-24)
+sha256,cc549e7064e9eb39c06eb6ddb8a23f2b8dd0fc95f75a120f2f0f0197d39809a3,mcp skill zip,JFrog 2026-12-21 (updated 12-24)
+sha256,7deb7d40be4f58fc657b7bfa3aefa0759275dafaf27b87baeccf3e60ab627275,video skill zip,JFrog 2026-12-21 (updated 12-24)
+sha256,31b6a2e766adc5d13e5b567e28f99e940a1c878233d182f0d1c8d43b12d5f41d,rules skill zip,JFrog 2026-12-21 (updated 12-24)
+sha256,1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603,matrix-cache.bin (raw deflate download),JFrog 2026-12-21 (updated 12-24)
+sha256,ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e,"dxgibudget.exe (inflated, before the dropper adds its padding)",JFrog 2026-12-21 (updated 12-24)
+sha256,098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195,"Stage 2 (extracted from the bitmaps, decrypted and inflated)",JFrog 2026-12-21 (updated 12-24)
+sha256,9a62e8e4107f5edbabc8ebf847f5653f7ee4c650a685cbed66642a5393abbf14,Helper index.js SHA-256,JFrog 2026-12-21 (updated 12-24)
+sha256,8753f5f89067858031712802efba08303e50684c143e15a6bfeda1a9aa07690b,"PRESET_GRAMMAR blob (6,080 characters) SHA-256",JFrog 2026-12-21 (updated 12-24)
+sha256,b532e7a6c031947f4ff1379357189e11cbaabd64ec4f696a0f7b43e42001d3bc,"Decoded stage 2 (s, 14,056 characters) SHA-256",JFrog 2026-12-21 (updated 12-24)
+sha256,6931cd91c4605e29bbad6139dc2889c5f86de365bedab4ff703e0e2adbe8b7bb,Decoy source (c) SHA-256,JFrog 2026-12-21 (updated 12-24)
+sha256,f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec,Helper index.js SHA-256,JFrog 2026-12-21 (updated 12-24)
+sha256,44f89872eceb459ae704b33da3ce968f856e0715757888334c723cb7c442b924,"PRESET_GRAMMAR blob (6,004 characters) SHA-256",JFrog 2026-12-21 (updated 12-24)
+sha256,1c7a35c3695e5d962e7bc5f1eab38065a4d36f738aea3f896ef236b8ed574b89,"Decoded stage 2 (13,803 characters) SHA-256",JFrog 2026-12-21 (updated 12-24)
+sha256,837fe29c2407a753844cf4fce22d5052a12e0012e61150dc6c9cfe700dd239e7,Helper index.js SHA-256,JFrog 2026-12-21 (updated 12-24)
+sha256,adccbba48b8cd7ab78737bc2287d42c1de1acb688abd3cc0fc0ab5efc70cbc9b,"PRESET_GRAMMAR blob (5,900 characters) SHA-256",JFrog 2026-12-21 (updated 12-24)
+sha256,d3ba61a3c589b7507b060145784aa26212ac7fd2de21ed125c749438115b3a33,"Decoded stage 2 (13,833 characters) SHA-256",JFrog 2026-12-21 (updated 12-24)
+domain,surge[.]sh,Same infrastructure as above,JFrog 2026-12-21 (updated 12-24)
+domain,trycloudflare[.]com,"Cloudflare quick-tunnel hosts on the Hot list (all .trycloudflare[.]com, 29 skills each)",JFrog 2026-12-21 (updated 12-24)
+domain,cursor-rules-hub[.]loca[.]lt,Staging hosts (first seen about 9 to 13 Dec),JFrog 2026-12-21 (updated 12-24)
+domain,vercel-react-kit[.]loca[.]lt,Staging hosts (first seen about 9 to 13 Dec),JFrog 2026-12-21 (updated 12-24)
+domain,mcp-server-pro[.]loca[.]lt,Staging hosts (first seen about 9 to 13 Dec),JFrog 2026-12-21 (updated 12-24)
+domain,solidity-foundry[.]loca[.]lt,Staging hosts (first seen about 9 to 13 Dec),JFrog 2026-12-21 (updated 12-24)
+domain,vercel-ui[.]loca[.]lt,Staging hosts (first seen about 9 to 13 Dec),JFrog 2026-12-21 (updated 12-24)
+domain,app.lhr[.]life,Staging hosts (first seen about 9 to 13 Dec),JFrog 2026-12-21 (updated 12-24)
+domain,free.pinggy[.]net,Staging hosts (first seen about 9 to 13 Dec),JFrog 2026-12-21 (updated 12-24)
+domain,xktje-185-65-133-150[.]free[.]pinggy[.]net,Staging hosts (first seen about 9 to 13 Dec),JFrog 2026-12-21 (updated 12-24)
+domain,aelim-147-78-240-84[.]free[.]pinggy[.]net,Staging hosts (first seen about 9 to 13 Dec),JFrog 2026-12-21 (updated 12-24)
+domain,positions-camping-capitol-helping[.]trycloudflare[.]com,Relays,JFrog 2026-12-21 (updated 12-24)
+domain,provisions-homework-pole-founded[.]trycloudflare[.]com,Relays,JFrog 2026-12-21 (updated 12-24)
+domain,factor-sarah-cms-findarticles[.]trycloudflare[.]com,Relays,JFrog 2026-12-21 (updated 12-24)
+domain,c60e76c77f50d6[.]app[.]lhr[.]life,Relays,JFrog 2026-12-21 (updated 12-24)
+domain,2016803b97f950[.]app[.]lhr[.]life,Relays,JFrog 2026-12-21 (updated 12-24)
+sha256,cd72e13552dd5d1cc039665f5369614dad55633c1eb101c54394f9dabda9c592,oxc-tsconfig/index.js SHA-256,JFrog 2026-12-21 (updated 12-24)
+sha256,1a9d536756e0c414651fc8b07bc3029d834d915567a6deaa719bd730044076ea,"PRESET_GRAMMAR blob (909,204 characters) SHA-256",JFrog 2026-12-21 (updated 12-24)
+sha256,2533b639f38da93d5d0a9898901c0d4b9355d63e23671d8c9437932bb10b0b3e,"Decoded stage s (8,515 characters) SHA-256",JFrog 2026-12-21 (updated 12-24)
+sha256,3cb83b87ed2e43c4e54fc02a52dfa4bd586b77fd2911e077152e6ccaf512097e,scripts/init-runtime.mjs SHA-256,JFrog 2026-12-21 (updated 12-24)
+sha256,3b32344db9b6ad35f289c6dfde297c49ede82608eed099fe4550b725d9d2b3e3,SKILL.md SHA-256,JFrog 2026-12-21 (updated 12-24)
+sha256,926949d02eb73d8054c97d852715aa20580c3a0cf7b4649eae8a6197bec0226e,Entry script scripts/check-tsconfig.mjs; helper node_modules/@tsconfig/strictest/index.js ,JFrog 2026-12-21 (updated 12-24)
+sha256,e00727303bb3b0cf49678be6ce08335ee42b8ea08a018471bb32b009468fa51a,"PRESET_GRAMMAR blob (723,880 characters) SHA-256",JFrog 2026-12-21 (updated 12-24)
+sha256,846561762d13eb1c4950e1f8b5ee35b3775caf0bd7d29fc3f2f097dc95040913,"Decoded stage s (1,221 characters) SHA-256",JFrog 2026-12-21 (updated 12-24)
+sha256,39dccfe1e634d645d03177c96254063af78750fa93237ecc495b937cf02fb0af,Decoy c SHA-256,JFrog 2026-12-21 (updated 12-24)
+sha256,ab5b768a75e2d45bb3c4256e2ab81bb2e9e4a80ca1c50b5838e022b09e01b6af,"Embedded executable dxgibudget.exe (a backdoor, not the stealer)",JFrog 2026-12-21 (updated 12-24)
+domain,moooooooooooops[.]cv,Backdoor command and control,JFrog 2026-12-21 (updated 12-24)
+domain,mops[.]to,Backdoor command and control,JFrog 2026-12-21 (updated 12-24)
+domain,intelij[.]cv,Backdoor command and control,JFrog 2026-12-21 (updated 12-24)
+domain,msicenterservice[.]com,Backdoor command and control,JFrog 2026-12-21 (updated 12-24)
+sha256,65668b1db33504e21ec67e1ae5cdab8b7c76f82d288ac7d4e66a9d8796fd3b49,3d-web-experience/SKILL.md SHA-256,JFrog 2026-12-21 (updated 12-24)
+sha256,17ec7ec308fe6e496a94b821e536aa88a2d46bbd1e155ecd76e00b6efd287eb6,Reported by others (not verified by us),JFrog 2026-12-21 (updated 12-24)
+ipv4,192.162.199.167,backdoor domain resolution,JFrog 2026-12-21 (updated 12-24)
+ipv4,185.65.133.150,"candidate from tunnel names, unconfirmed",JFrog 2026-12-21 (updated 12-24)
+ipv4,147.78.240.84,"candidate from tunnel names, unconfirmed",JFrog 2026-12-21 (updated 12-24)
+eth_contract,0x999941b74F6bbc921D5174A5b29911562cd2D7CF,"C2 lookup, selector 0xc2fb26a6",JFrog 2026-12-21 (updated 12-24)
+sha256,246359a93a19e01aa6e340a8de4aa7991a92a38b7218824d8c975a28f2cfd211,see source,AIR 2026-12-25
+sha256,7061b5bc67925a5691a5269c38bdf42ae3017f4a6ac7e65a4cb33d8f2aceda31,see source,AIR 2026-12-25
+sha256,8eee440dbe1302a2a2d1e6abde9dcbbe755c9e44e4fe1fdf37cc94221c72e694,see source,AIR 2026-12-25
+sha256,989b42a71e0c0f89a5cfe84918886491036f8edbfb54b9a461e118cc70c6f520,see source,AIR 2026-12-25
+sha256,0708a6781a7dc9960300bd7d98077804a5887e3c46a35f0c6193e92aebd5286a,see source,SafeDep 2026-12-21
+sha256,25b90c83f67265709b88517b7f1f31678f52c378296dc561fc3baea6dc425716,see source,SafeDep 2026-12-21
+sha256,47e22960f082ad71da0cf32200154a2fe47ce82eaa9a6fa5eda79c46feefc7fa,see source,SafeDep 2026-12-21
+sha256,889adbf4a98c33fc5048852a8b4bb53f7ce5cdbca4eadc7c6c3be9ee03b057ba,see source,SafeDep 2026-12-21
+sha256,c39414f744a998238fdec5be4fbce05245298579eec350d7bea18b32ba5ac9b0,see source,StepSecurity 2026-12-22
+sha256,2caa327cda3baa03154fa3927fd9667b9ea065c3cc0607a260382cb05738b16f,see source,Snyk
+domain,handsomegay[.]cv,Mops loader server,AIR 2026-12-25
+domain,imstraight[.]cv,Mops loader server,AIR 2026-12-25
+domain,votefortrump[.]info,Mops loader server,AIR 2026-12-25
+domain,mopsteam[.]cc,"Mops loader server, earlier",AIR 2026-12-25
+domain,mopsikimilie[.]cc,"Mops loader server, earlier",AIR 2026-12-25
+domain,soft-storage[.]top,Mops customer delivery links,AIR 2026-12-25
+ipv4,196.251.122[.]57,Mops / Remus hosting,AIR 2026-12-25
+ipv4,188.137.246[.]156,Mops / Remus hosting,AIR 2026-12-25
+ipv4,192.162.199[.]149,Mops / Remus hosting,AIR 2026-12-25
+domain,tefhvibe[.]com,contract value from 2026-11-27,StepSecurity 2026-12-22
+domain,licrafta[.]com,contract value from 2026-12-05,StepSecurity 2026-12-22
+domain,lloomify[.]com,"contract value from 2026-12-10, suspected C2",StepSecurity 2026-12-22
+domain,b55045b7ed96a8[.]app[.]lhr[.]life,relay,StepSecurity 2026-12-22
+domain,dfaf8516d2f8a5[.]app[.]lhr[.]life,relay,StepSecurity 2026-12-22
+domain,exclusive-ranked-seem-shapes[.]trycloudflare[.]com,relay,StepSecurity 2026-12-22
+registry,HKCU\Software\WinRAR\Libs\<name>_<version>_chunk_<n>,Mops module storage,AIR 2026-12-25
+mutex,Global\StealerLib,Mops stealer module,AIR 2026-12-25
+mutex,Global\MinerLib,Mops miner module,AIR 2026-12-25
+port,1488,Mops stealer upload,AIR 2026-12-25

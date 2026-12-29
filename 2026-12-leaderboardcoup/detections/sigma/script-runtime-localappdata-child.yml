@@ -1,0 +1,18 @@
+title: Script Runtime Starts an Executable from an Unusual LocalAppData Folder
+status: experimental
+description: From the LeaderboardCoup research. Converted by hand from the Elastic rule; the Sigma form has not been run.
+tags: [attack.t1036.005]
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  parent:
+    ParentImage|endswith: ['\\node.exe', '\\bun.exe', '\\deno.exe']
+  icm:
+    Image|contains: '\\AppData\\Local\\Microsoft\\Windows\\'
+  root:
+    Image|re: '(?i)\\\\AppData\\\\Local\\\\[^\\\\]+\\.exe$'
+  condition: parent and (icm or root)
+falsepositives:
+  - None seen
+level: medium

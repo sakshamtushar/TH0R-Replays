@@ -1,0 +1,16 @@
+title: Raw Volume Read by a Program Outside System Folders
+status: experimental
+description: From the LeaderboardCoup research, round 2. Converted by hand from the Elastic rule; the Sigma form has not been run.
+tags: [attack.t1006]
+logsource:
+  product: windows
+  category: raw_access_thread
+detection:
+  system:
+    Image|startswith: ['C:\\Windows\\', 'C:\\Program Files\\', 'C:\\Program Files (x86)\\', 'C:\\ProgramData\\Microsoft\\Windows Defender\\']
+  kernel:
+    Image: System
+  condition: not system and not kernel
+falsepositives:
+  - Portable disk and forensic tools
+level: medium

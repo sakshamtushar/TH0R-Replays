@@ -1,0 +1,9 @@
+{
+  "name": "Remote Thread Created in cmd.exe",
+  "severity": "high",
+  "technique": "T1055",
+  "type": "eql",
+  "query": "any where host.os.type == \"windows\" and event.code == \"8\" and winlog.event_data.TargetImage : \"*\\\\cmd.exe\" and not process.executable : (\"?:\\\\Windows\\\\*\", \"?:\\\\Program Files\\\\*\", \"?:\\\\Program Files (x86)\\\\*\")",
+  "needs": "Sysmon event 8",
+  "false_positives": "Terminal or debugging tools that hook consoles."
+}

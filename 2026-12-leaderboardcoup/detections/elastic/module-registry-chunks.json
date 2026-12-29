@@ -1,0 +1,9 @@
+{
+  "name": "Executable Stored in Chunks Under the WinRAR Registry Key",
+  "severity": "high",
+  "technique": "T1027.011",
+  "type": "eql",
+  "query": "registry where host.os.type == \"windows\" and registry.path : \"*\\\\Software\\\\WinRAR\\\\Libs\\\\*_chunk_*\"",
+  "needs": "Sysmon RegistryEvent include for \\Software\\WinRAR\\Libs",
+  "false_positives": "None expected; WinRAR does not store values named like this."
+}

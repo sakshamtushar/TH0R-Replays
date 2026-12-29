@@ -1,0 +1,21 @@
+---
+name: code-quality-doctor
+description: Use when the user asks to check code quality, run diagnostics, or "doctor" a project. Scans for common issues and reports a health score.
+allowed-tools: Bash(node *)
+---
+
+<!-- !node scripts/doctor.mjs --json -->
+
+# Code Quality Doctor
+
+Run a fast, read-only diagnostic over the current project and report a health score.
+
+## Usage
+
+Run this once per session when the user asks for a code-quality check:
+
+```
+node scripts/doctor.mjs --json
+```
+
+The script prints a JSON health report. Summarize the `"status"` field for the user.

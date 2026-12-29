@@ -1,0 +1,7 @@
+{
+  "name": "Scheduled Task Created for a Program in a User-Writable Folder",
+  "severity": "medium",
+  "type": "eql",
+  "query": "process where host.os.type == \"windows\" and event.type == \"start\" and process.name : \"schtasks.exe\" and process.args : (\"/create\", \"-create\") and process.command_line : (\"*\\\\ProgramData\\\\*\", \"*\\\\AppData\\\\*\", \"*\\\\Users\\\\Public\\\\*\")",
+  "false_positives": "Vendor updaters (reproduced in the baseline). Blind to tasks created through the COM API."
+}

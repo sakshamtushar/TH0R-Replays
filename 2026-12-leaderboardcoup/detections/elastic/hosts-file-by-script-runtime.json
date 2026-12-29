@@ -1,0 +1,8 @@
+{
+  "name": "Hosts File Rewritten by a Script Runtime",
+  "severity": "high",
+  "technique": "T1562.001",
+  "type": "eql",
+  "query": "file where host.os.type == \"windows\" and event.action in (\"overwrite\", \"modification\") and file.path : \"?:\\\\Windows\\\\System32\\\\drivers\\\\etc\\\\hosts\" and process.name : (\"node.exe\", \"bun.exe\", \"deno.exe\")",
+  "false_positives": "Local development tools that add host names."
+}

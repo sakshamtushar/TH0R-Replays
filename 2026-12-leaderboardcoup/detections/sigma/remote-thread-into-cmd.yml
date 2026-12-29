@@ -1,0 +1,16 @@
+title: Remote Thread Created in cmd.exe
+status: experimental
+description: From the LeaderboardCoup research, round 2. Converted by hand from the Elastic rule; the Sigma form has not been run.
+tags: [attack.t1055]
+logsource:
+  product: windows
+  category: create_remote_thread
+detection:
+  selection:
+    TargetImage|endswith: '\\cmd.exe'
+  system:
+    SourceImage|startswith: ['C:\\Windows\\', 'C:\\Program Files\\', 'C:\\Program Files (x86)\\']
+  condition: selection and not system
+falsepositives:
+  - Console hooking tools
+level: high

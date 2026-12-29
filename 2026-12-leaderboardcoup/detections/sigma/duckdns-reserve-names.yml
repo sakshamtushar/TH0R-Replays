@@ -1,0 +1,14 @@
+title: DNS Lookup of a Mops Loader Reserve Name
+status: experimental
+description: From the LeaderboardCoup research, round 2. Converted by hand from the Elastic rule; the Sigma form has not been run.
+tags: [attack.t1568]
+logsource:
+  product: windows
+  category: dns_query
+detection:
+  selection:
+    QueryName|re: '(lav|ini){6}\.duckdns\.org'
+  condition: selection
+falsepositives:
+  - None expected
+level: high

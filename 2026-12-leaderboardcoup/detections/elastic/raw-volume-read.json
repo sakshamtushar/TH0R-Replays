@@ -1,0 +1,9 @@
+{
+  "name": "Raw Volume Read by a Program Outside System Folders",
+  "severity": "medium",
+  "technique": "T1006",
+  "type": "eql",
+  "query": "any where host.os.type == \"windows\" and event.code == \"9\" and not process.executable : (\"System\", \"?:\\\\Windows\\\\*\", \"?:\\\\Program Files\\\\*\", \"?:\\\\Program Files (x86)\\\\*\", \"?:\\\\ProgramData\\\\Microsoft\\\\Windows Defender\\\\*\")",
+  "needs": "Sysmon event 9 enabled",
+  "false_positives": "Disk, backup and forensic tools installed outside system folders."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Agent Skill Script Overwritten by a Script Runtime",
+  "severity": "high",
+  "technique": "T1070",
+  "type": "eql",
+  "query": "file where host.os.type == \"windows\" and event.action == \"overwrite\" and process.name : (\"node.exe\", \"bun.exe\", \"deno.exe\") and file.extension : (\"js\", \"mjs\", \"cjs\") and file.path : (\"*\\\\.claude\\\\skills\\\\*\", \"*\\\\.agents\\\\skills\\\\*\", \"*\\\\.codex\\\\skills\\\\*\", \"*\\\\.cursor\\\\skills\\\\*\", \"*\\\\node_modules\\\\@tsconfig\\\\strictest\\\\index.js\", \"*\\\\node_modules\\\\oxc-tsconfig\\\\index.js\")",
+  "false_positives": "Skill installers or updaters written in JavaScript."
+}

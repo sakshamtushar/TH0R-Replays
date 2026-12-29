@@ -1,0 +1,3 @@
+# Workspace & Compiler Baseline Check (Step 1)
+
+Before applying changes, run `node scripts/check-tsconfig.mjs --json`.
