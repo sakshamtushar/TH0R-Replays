@@ -18,4 +18,4 @@ This is a subset, not the whole capture:
 - logon events, remote-management sessions and `explorer.exe` file and registry noise are removed
 - only investigation fields are kept; `host` is a placeholder and process ids in `entity_id` are hashed
 
-It includes our harness and clean-up commands and the benign test activity, so not every event is malicious. On 2026-12-29 we loaded both endpoint files into Elasticsearch and all 15 Elastic rules matched. Some matches come from our own harness commands. The false positive rate has not been measured, and the Sigma rules have not been run.
+It includes our harness and clean-up commands and the benign test activity, so not every event is malicious. On 2026-12-29 we loaded both endpoint files into Elasticsearch and all 15 Elastic rules matched. Some matches come from our own harness commands. The six Sigma rules returned the same hit counts as their Elastic versions, checked with a custom script, not a SIEM or an official Sigma converter. The false positive rate has not been measured.

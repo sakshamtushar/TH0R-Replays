@@ -1,6 +1,6 @@
 title: Ethereum RPC Lookup by a Non-Browser Process
 status: experimental
-description: From the LeaderboardCoup research. Converted by hand from the Elastic rule; the Sigma form has not been run.
+description: From the LeaderboardCoup research. Converted by hand from the Elastic rule; checked against the exported events with a custom script on 2026-12-29, not in a SIEM.
 tags: [attack.t1102.001]
 logsource:
   product: windows
